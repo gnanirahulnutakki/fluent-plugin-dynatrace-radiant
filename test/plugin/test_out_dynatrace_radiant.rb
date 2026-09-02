@@ -66,4 +66,19 @@ class DynatraceRadiantOutputTest < Test::Unit::TestCase
     assert_equal 60, d.instance.read_timeout
     assert_equal 1000, d.instance.batch_size
   end
+
+  def test_registered_under_both_type_names
+    %w[dynatrace_radiant dynatrace].each do |type|
+      assert_instance_of Fluent::Plugin::DynatraceRadiantOutput, Fluent::Plugin.new_output(type),
+                         "@type #{type} should resolve to this plugin"
+    end
+  end
+
+  def test_vendor_neutral_loader_file_resolves_type
+    # Simulates a config that names @type dynatrace before anything has required the
+    # radiant file: Fluentd's registry requires fluent/plugin/out_dynatrace, which the
+    # gem must ship.
+    assert_nothing_raised { require 'fluent/plugin/out_dynatrace' }
+    assert_instance_of Fluent::Plugin::DynatraceRadiantOutput, Fluent::Plugin.new_output('dynatrace')
+  end
 end

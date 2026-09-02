@@ -16,6 +16,9 @@ Modernized fork of [fluent-plugin-dynatrace](https://github.com/dynatrace-oss/fl
 
 ## Configuration
 
+The plugin registers under both `dynatrace_radiant` and the vendor-neutral
+`dynatrace`, so either name works as `@type` (since 0.1.1).
+
 ```
 <match dynatrace.**>
   @type dynatrace_radiant

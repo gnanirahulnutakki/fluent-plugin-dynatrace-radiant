@@ -13,6 +13,11 @@ module Fluent
   module Plugin
     class DynatraceRadiantOutput < Output
       Fluent::Plugin.register_output('dynatrace_radiant', self)
+      # Also answer to the vendor-neutral name, like the other *-radiant forks do,
+      # so `@type dynatrace` works without a loader shim in the consuming image.
+      # Fluentd resolves `@type dynatrace` by requiring fluent/plugin/out_dynatrace,
+      # which this gem ships as a thin loader for this file.
+      Fluent::Plugin.register_output('dynatrace', self)
 
       helpers :compat_parameters
 

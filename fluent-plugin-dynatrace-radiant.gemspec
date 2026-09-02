@@ -16,7 +16,8 @@ Gem::Specification.new do |gem|
 
   gem.metadata = {
     'bug_tracker_uri' => 'https://github.com/gnanirahulnutakki/fluent-plugin-dynatrace-radiant/issues',
-    'source_code_uri' => 'https://github.com/gnanirahulnutakki/fluent-plugin-dynatrace-radiant'
+    'source_code_uri' => 'https://github.com/gnanirahulnutakki/fluent-plugin-dynatrace-radiant',
+    'rubygems_mfa_required' => 'true'
   }
 
   gem.files = Dir['lib/**/*.rb', 'LICENSE']
